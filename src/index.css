@@ -98,3 +98,16 @@ footer p {
 .add-note > form > button:hover {
   background-color: #ec9e0e; /* Example hover effect */
 }
+
+.delete-button {
+  all: unset;
+  font-size: 0.8rem;
+  display: flex;
+  color: rgb(243, 8, 8);
+  align-items: end;
+  margin-left: auto;
+}
+
+.delete-button:hover {
+  cursor: pointer;
+}

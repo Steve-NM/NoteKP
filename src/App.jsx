@@ -7,9 +7,11 @@ import React from "react"
 
 
 export default function App() {
-    const [notes, setNotes] = React.useState([])
-
-    const [notesArray, setNotesArray] = React.useState([])
+    const [notes, setNotes] = React.useState([{
+        title: null,
+        note: null
+    }])
+    
     
     function setNewNote(event) {
         event.preventDefault()
@@ -23,24 +25,26 @@ export default function App() {
                 {title, note}
             ]
         })
-
     }
-    console.log(notes)
 
+    function deleteNote(id) {
+        const newNotesArray = notes.filter((note) => {
+            return (note.title !== id)
+        })
+        setNotes(newNotesArray)
+    }
 
     return (
         <>
             <Header />
             
-            <AddNote setNote={setNewNote}/>
-            
-            {notes.map(note => 
-                <Note 
-                    key={note.title}
-                    title={note.title}
-                    content={note.note}
-                />
-            )}
+            <AddNote setNote={setNewNote} value={""}/>
+
+            {notes.map(note => {
+                if (note.title) {
+                    return <Note key={note.title} title={note.title} content={note.note} delNote={deleteNote} />
+                }
+            })}
 
             <Footer />
         </>
